@@ -29,14 +29,14 @@ export function Contact() {
 
         <ContactActions>
           <ContactLink
-            href="mailto:SEU_EMAIL"
+            href="ednilson.fragoso@hotmail.com"
             $primary
           >
             Enviar e-mail
           </ContactLink>
 
           <ContactLink
-            href="https://www.linkedin.com/"
+            href="https://www.linkedin.com/in/ednilsonfragoso/"
             target="_blank"
             rel="noreferrer"
           >
@@ -44,7 +44,7 @@ export function Contact() {
           </ContactLink>
 
           <ContactLink
-            href="https://github.com/"
+            href="https://github.com/edfragoso"
             target="_blank"
             rel="noreferrer"
           >
