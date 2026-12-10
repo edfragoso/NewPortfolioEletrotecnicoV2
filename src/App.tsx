@@ -1,18 +1,30 @@
 
-import styled from "styled-components";
-
-const Main = styled.main`
-  min-height: 100vh;
-  width: 100%;
-  background-color: ${({ theme }) => theme.colors.background};
-  color: ${({ theme }) => theme.colors.text};
-`;
+import { Header } from "./components/Header";
+import { Home } from "./modules/home";
+import { About } from "./modules/about";
+import { Skills } from "./modules/skills";
+import { Experience } from "./modules/experience";
+import { Projects } from "./modules/projects";
+import { Education } from "./modules/education";
+import { Footer } from "./components/Footer";
+import { Contact } from "./modules/contact";
 
 function App() {
   return (
-    <Main>
-      {/* EF Portfolio - Aplicação principal */}
-    </Main>
+    <>
+      <Header />
+
+      <main>
+        <Home />
+        <About />
+        <Skills />
+        <Experience />
+        <Projects />
+        <Education />
+        <Contact />
+      </main>
+      <Footer />
+    </>
   );
 }
 
