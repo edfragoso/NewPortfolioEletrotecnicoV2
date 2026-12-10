@@ -1,0 +1,79 @@
+import styled from "styled-components";
+
+export const ContactSection = styled.section`
+  padding: 110px 24px;
+  background: ${({ theme }) => theme.colors.background};
+  scroll-margin-top: 90px;
+`;
+
+export const ContactContent = styled.div`
+  max-width: 900px;
+  margin: 0 auto;
+  text-align: center;
+`;
+
+export const ContactHeader = styled.div`
+  span {
+    color: ${({ theme }) => theme.colors.primary};
+    font-size: 0.8rem;
+    font-weight: 700;
+    letter-spacing: 3px;
+  }
+
+  h2 {
+    margin-top: 20px;
+    font-family: ${({ theme }) => theme.typography.heading};
+    font-size: clamp(2.3rem, 5vw, 4rem);
+    line-height: 1.2;
+  }
+
+  strong {
+    color: ${({ theme }) => theme.colors.primary};
+  }
+`;
+
+export const ContactDescription = styled.p`
+  max-width: 650px;
+  margin: 25px auto 0;
+  color: ${({ theme }) => theme.colors.textSecondary};
+  font-size: 1rem;
+  line-height: 1.8;
+`;
+
+export const ContactActions = styled.div`
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 14px;
+  margin-top: 38px;
+`;
+
+export const ContactLink = styled.a<{ $primary?: boolean }>`
+  min-width: 145px;
+  min-height: 48px;
+  padding: 0 22px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border: 1px solid ${({ theme }) => theme.colors.primary};
+  border-radius: ${({ theme }) => theme.radius.sm};
+  background: ${({ $primary, theme }) =>
+    $primary ? theme.colors.primary : "transparent"};
+  color: ${({ $primary, theme }) =>
+    $primary ? theme.colors.background : theme.colors.text};
+  font-weight: 600;
+  transition: 0.2s ease;
+
+  &:hover {
+    background: ${({ theme }) => theme.colors.primaryHover};
+    border-color: ${({ theme }) => theme.colors.primaryHover};
+    color: ${({ theme }) => theme.colors.background};
+    transform: translateY(-2px);
+  }
+`;
+
+export const ContactNote = styled.p`
+  margin-top: 35px;
+  color: ${({ theme }) => theme.colors.textSecondary};
+  font-size: 0.8rem;
+`;
