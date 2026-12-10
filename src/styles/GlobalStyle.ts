@@ -1,18 +1,10 @@
 
 import { createGlobalStyle } from "styled-components";
 import "styled-components";
+import type { AppTheme } from "./theme";
 
 declare module "styled-components" {
-  export interface DefaultTheme {
-    colors: {
-      background: string;
-      text: string;
-      primary: string;
-    };
-    typography: {
-      body: string;
-    };
-  }
+  export interface DefaultTheme extends AppTheme {}
 }
 
 export const GlobalStyle = createGlobalStyle`
@@ -27,16 +19,14 @@ export const GlobalStyle = createGlobalStyle`
   }
 
   body {
-    background-color: ${({ theme }) => theme.colors.background};
+    background: ${({ theme }) => theme.colors.background};
     color: ${({ theme }) => theme.colors.text};
     font-family: ${({ theme }) => theme.typography.body};
     line-height: 1.6;
     min-width: 320px;
   }
 
-  button,
-  input,
-  textarea {
+  button, input, textarea {
     font: inherit;
   }
 
@@ -55,7 +45,7 @@ export const GlobalStyle = createGlobalStyle`
   }
 
   ::selection {
-    background-color: ${({ theme }) => theme.colors.primary};
+    background: ${({ theme }) => theme.colors.primary};
     color: ${({ theme }) => theme.colors.background};
   }
 `;
