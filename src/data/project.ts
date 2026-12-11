@@ -6,6 +6,11 @@ export interface Project {
   description: string;
   status: string;
   tags: string[];
+
+   externalLink?: {
+    url: string;
+    label?: string;
+  };
 }
 
 export const projects: Project[] = [
@@ -66,5 +71,10 @@ export const projects: Project[] = [
       "Projeto de automação residencial modular, integrando interface de controle, ESP32, relés e sensores. A proposta contempla controle de iluminação, monitoramento de ambientes e integração futura com assistente de voz.",
     status: "Em desenvolvimento",
     tags: ["React", "TypeScript", "ESP32", "Automação"],
+    externalLink: {
+    url: "https://automhome.netlify.app/",
+    label: "Acessar aplicação",
+  },
   },
 ];
+
