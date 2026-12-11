@@ -8,6 +8,7 @@ import { Projects } from "./modules/projects";
 import { Education } from "./modules/education";
 import { Footer } from "./components/Footer";
 import { Contact } from "./modules/contact";
+import { Development } from "./modules/development";
 
 function App() {
   return (
@@ -18,6 +19,7 @@ function App() {
         <Home />
         <About />
         <Skills />
+        <Development />
         <Experience />
         <Projects />
         <Education />
