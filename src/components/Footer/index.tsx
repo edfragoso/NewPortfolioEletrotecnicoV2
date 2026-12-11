@@ -12,7 +12,7 @@ import {
   FooterContent,
   FooterBrand,
   FooterDescription,
-  FooterNavigation,
+  //FooterNavigation, 
   FooterSocial,
   SocialLink,
   FooterBottom,
