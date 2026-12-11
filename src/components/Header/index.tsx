@@ -31,7 +31,7 @@ export function Header() {
         <Logo href="#inicio" onClick={closeMenu}>
           <LogoSymbol>EF</LogoSymbol>
           <span>
-            EF<small>PORTFÓLIO TÉCNICO</small>
+            Ednilson Fragoso<small>PORTFÓLIO TÉCNICO</small>
           </span>
         </Logo>
 
