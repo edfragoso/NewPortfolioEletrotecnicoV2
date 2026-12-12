@@ -1,4 +1,3 @@
-
 import {
   DevelopmentSection,
   SectionHeader,
@@ -11,6 +10,10 @@ import {
   TechnologyList,
   TechnologyTag,
   ClosingText,
+  StackGrid,
+  StackHeader,
+  StackItem,
+  StackSection,
 } from "./styles";
 
 const knowledgeAreas = [
@@ -38,6 +41,19 @@ const knowledgeAreas = [
       "Bancos não relacionais",
     ],
   },
+  {
+  number: "04",
+  title: "Programação Orientada a Objetos",
+  description:
+    "Estudo de paradigmas e princípios de programação voltados à organização, reutilização e manutenção do código.",
+  technologies: [
+    "Classes e objetos",
+    "Encapsulamento",
+    "Abstração",
+    "Herança",
+    "Polimorfismo",
+  ],
+},
 ];
 
 export function Development() {
@@ -98,6 +114,33 @@ export function Development() {
             </KnowledgeCard>
           ))}
         </KnowledgeGrid>
+        <StackSection>
+  <StackHeader>
+    <span>APLICAÇÃO PRÁTICA</span>
+    <h3>Tecnologias utilizadas neste portfólio</h3>
+    <p>
+      Ferramentas e tecnologias aplicadas na construção
+      desta aplicação web.
+    </p>
+  </StackHeader>
+
+  <StackGrid>
+    {[
+      { name: "React", description: "Construção de interfaces" },
+      { name: "TypeScript", description: "Tipagem e organização do código" },
+      { name: "Vite", description: "Ambiente de desenvolvimento e build" },
+      { name: "Styled Components", description: "Estilização dos componentes" },
+      { name: "Git", description: "Controle de versão" },
+      { name: "GitHub", description: "Gerenciamento do repositório" },
+      { name: "Netlify", description: "Hospedagem e publicação" },
+    ].map((technology) => (
+      <StackItem key={technology.name}>
+        <strong>{technology.name}</strong>
+        <span>{technology.description}</span>
+      </StackItem>
+    ))}
+  </StackGrid>
+</StackSection>
 
         <ClosingText>
           Meu interesse está em ampliar a aplicação desses conhecimentos
