@@ -169,3 +169,69 @@ export const ClosingText = styled.p`
   line-height: 1.8;
   text-align: center;
 `;
+export const StackSection = styled.div`
+  margin-top: 65px;
+  padding-top: 40px;
+  border-top: 1px solid ${({ theme }) => theme.colors.border};
+`;
+
+export const StackHeader = styled.div`
+  margin-bottom: 28px;
+
+  span {
+    color: ${({ theme }) => theme.colors.primary};
+    font-size: 0.75rem;
+    font-weight: 700;
+    letter-spacing: 2px;
+  }
+
+  h3 {
+    margin: 12px 0 8px;
+    font-family: ${({ theme }) => theme.typography.heading};
+    font-size: clamp(1.3rem, 3vw, 1.7rem);
+  }
+
+  p {
+    color: ${({ theme }) => theme.colors.textSecondary};
+    font-size: 0.95rem;
+  }
+`;
+
+export const StackGrid = styled.div`
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 14px;
+
+  @media (max-width: 900px) {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  @media (max-width: 500px) {
+    grid-template-columns: 1fr;
+  }
+`;
+
+export const StackItem = styled.div`
+  padding: 20px;
+  background: ${({ theme }) => theme.colors.background};
+  border: 1px solid ${({ theme }) => theme.colors.border};
+  border-radius: ${({ theme }) => theme.radius.md};
+  transition: border-color 0.2s ease;
+
+  &:hover {
+    border-color: ${({ theme }) => theme.colors.primary};
+  }
+
+  strong {
+    display: block;
+    margin-bottom: 7px;
+    font-family: ${({ theme }) => theme.typography.heading};
+    font-size: 0.95rem;
+  }
+
+  span {
+    color: ${({ theme }) => theme.colors.textSecondary};
+    font-size: 0.82rem;
+    line-height: 1.5;
+  }
+`;
