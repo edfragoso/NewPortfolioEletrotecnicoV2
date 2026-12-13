@@ -1,4 +1,7 @@
 
+
+import { useState } from "react";
+
 import {
   AboutSection,
   AboutContent,
@@ -6,9 +9,12 @@ import {
   AccentText,
   AboutDetails,
   DetailItem,
+  AboutReadMore,
 } from "./styles";
 
 export function About() {
+  const [expanded, setExpanded] = useState(false);
+
   return (
     <AboutSection id="sobre">
       <AboutContent>
@@ -17,7 +23,7 @@ export function About() {
           <h2>Experiência que evolui com a tecnologia.</h2>
         </div>
 
-        <AboutText>
+        <AboutText data-expanded={expanded}>
           <p>
             Sou profissional da área elétrica, com mais de{" "}
             <AccentText>20 anos de experiência</AccentText> em instalações e
@@ -54,6 +60,14 @@ export function About() {
             eficientes.
           </p>
         </AboutText>
+
+        <AboutReadMore
+          type="button"
+          onClick={() => setExpanded(!expanded)}
+          aria-expanded={expanded}
+        >
+          {expanded ? "Leia menos" : "Leia mais..."}
+        </AboutReadMore>
       </AboutContent>
 
       <AboutDetails>
@@ -64,7 +78,7 @@ export function About() {
 
         <DetailItem>
           <strong>Eletrotécnica</strong>
-          <span>Formação técnica em andamento</span>
+          <span>Formação técnica</span>
         </DetailItem>
 
         <DetailItem>
