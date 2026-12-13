@@ -36,7 +36,7 @@ export function Home() {
         </HeroDescription>
 
         <HeroActions>
-          <HeroButton href="#projetos" $primary>
+          <HeroButton href="#projetos" >
             Conheça meus projetos
           </HeroButton>
 
@@ -48,7 +48,7 @@ export function Home() {
 
       <HeroVisual>
         <VisualFrame>
-          <VisualMonogram>EF</VisualMonogram>
+          <VisualMonogram><img src="/src/assets/images/WhatsApp Image 2026-12-09 at 17.50.27 (2).jpeg" alt="Monograma" /></VisualMonogram>
           <VisualCaption>
             <span>ELÉTRICA</span>
             <span>ELETROTÉCNICA</span>
