@@ -35,11 +35,11 @@ export function Education() {
           <EducationType>FORMAÇÃO TÉCNICA</EducationType>
           <h3>Técnico em Eletrotécnica</h3>
           <p className="institution">Escola Técnica Estadual Parobé</p>
-          <p>
+          {/*<p>
             Formação em andamento, com conclusão das disciplinas prevista
             para dezembro de 2026 e estágio curricular pendente.
           </p>
-          <span className="status">Em andamento</span>
+          <span className="status">Em andamento</span>*/}
         </EducationCard>
 
         <EducationCard>
