@@ -26,7 +26,7 @@ import {
 
 export function Projects() {
   const [selectedLink, setSelectedLink] =
-    useState<Project["externalLink"] | null>(null);
+    useState<NonNullable<Project["externalLinks"]>[number] | null>(null);
 
   const handleConfirm = () => {
     if (!selectedLink) return;
@@ -86,19 +86,17 @@ export function Projects() {
                   {project.status}
                 </ProjectStatus>
 
-                {project.externalLink && (
+                {project.externalLinks?.map((link, index) => (
                   <ProjectExternalButton
+                    key={`${project.number}-${index}`}
                     type="button"
-                    onClick={() =>
-                      setSelectedLink(project.externalLink ?? null)
-                    }
+                    onClick={() => setSelectedLink(link)}
                   >
-                    {project.externalLink.label ??
-                      "Acessar aplicação"}
+                    {link.label ?? "Acessar projeto"}
 
                     <span aria-hidden="true">↗</span>
                   </ProjectExternalButton>
-                )}
+                ))}
               </ProjectFooterContent>
             </ProjectFooter>
           </ProjectCard>
@@ -126,6 +124,10 @@ export function Projects() {
             <p>
               Você está prestes a sair do portfólio e acessar
               outra aplicação, hospedada em um endereço externo.
+            </p>
+
+            <p>
+              Link selecionado: <strong>{selectedLink.label ?? "Acessar projeto"}</strong>
             </p>
 
             <p>Deseja continuar?</p>
