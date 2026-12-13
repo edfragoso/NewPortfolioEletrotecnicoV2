@@ -41,7 +41,42 @@ export const AboutText = styled.div`
   p {
     margin-bottom: 20px;
   }
+  @media (max-width: 768px) {
+    p:not(:first-child) {
+      display: none;
+    }
+
+    &[data-expanded="true"] {
+      p:not(:first-child) {
+        display: block;
+      }
+    }
+  }
 `;
+
+
+export const AboutReadMore = styled.button`
+  display: none;
+
+  @media (max-width: 768px) {
+    display: inline-block;
+    margin-top: 8px;
+    padding: 0;
+    background: none;
+    border: none;
+
+    color: ${({ theme }) => theme.colors.primaryHover};
+    font: inherit;
+    font-weight: 100;
+    cursor: pointer;
+    text-align: left;
+
+    &:hover {
+      text-decoration: underline;
+    }
+  }
+`;
+
 
 export const AccentText = styled.strong`
   color: ${({ theme }) => theme.colors.text};
