@@ -1,45 +1,44 @@
 
+import { Mail, ArrowUp } from "lucide-react";
 
-import {
-  Link,
-  MessageCircle,
-  Mail,
-  ArrowUp,
-} from "lucide-react";
+import {CiLinkedin,} from "react-icons/ci";
+import { SiGithub, SiWhatsapp } from "react-icons/si";
 
 import {
   FooterContainer,
   FooterContent,
   FooterBrand,
   FooterDescription,
-  //FooterNavigation, 
   FooterSocial,
   SocialLink,
   FooterBottom,
   BackToTop,
 } from "./styles";
 
-// Substitua pelos seus endereços reais
 const socialLinks = [
   {
     name: "LinkedIn",
     href: "https://www.linkedin.com/in/ednilsonfragoso/",
-    icon: Link,
+    icon: CiLinkedin,
+    external: true,
   },
   {
     name: "GitHub",
     href: "https://github.com/edfragoso",
-    icon: ArrowUp,
+    icon: SiGithub,
+    external: true,
   },
   {
     name: "WhatsApp",
     href: "https://wa.me/5551994260927",
-    icon: MessageCircle,
+    icon: SiWhatsapp,
+    external: true,
   },
   {
     name: "E-mail",
-    href: "ednilson.fragoso@hotmail.com",
+    href: "mailto:ednilson.fragoso@hotmail.com",
     icon: Mail,
+    external: false,
   },
 ];
 
@@ -53,36 +52,25 @@ export function Footer() {
           </a>
 
           <FooterDescription>
-            Profissional da área elétrica, com mais de 20 anos de
-            experiência e em constante evolução técnica.
+            Profissional da área elétrica, com mais de 20 anos de experiência e
+            em constante evolução técnica.
           </FooterDescription>
         </FooterBrand>
-
-        {/*<FooterNavigation>
-          <h3>NAVEGAÇÃO</h3>
-          <a href="#inicio">Início</a>
-          <a href="#sobre">Sobre mim</a>
-          <a href="#competencias">Competências</a>
-          <a href="#experiencia">Experiência</a>
-          <a href="#projetos">Projetos</a>
-          <a href="#formacao">Formação</a>
-          <a href="#contato">Contato</a>
-        </FooterNavigation>*/}
 
         <FooterSocial>
           <h3>CONEXÕES</h3>
 
           <div className="social-links">
-            {socialLinks.map(({ name, href, icon: Icon }) => (
+            {socialLinks.map(({ name, href, icon: Icon, external }) => (
               <SocialLink
                 key={name}
                 href={href}
                 aria-label={name}
                 title={name}
-                target="_blank"
-                rel="noreferrer"
+                target={external ? "_blank" : undefined}
+                rel={external ? "noopener noreferrer" : undefined}
               >
-                <Icon size={21} strokeWidth={1.8} />
+                <Icon size={20} />
               </SocialLink>
             ))}
           </div>
