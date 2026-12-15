@@ -1,4 +1,4 @@
-
+import profileImage from "../../assets/images/WhatsApp Image 2026-12-09 at 17.50.27 (2).jpeg";
 import {
   HomeSection,
   HeroContent,
@@ -29,26 +29,23 @@ export function Home() {
         </HeroTitle>
 
         <HeroDescription>
-          Mais de 20 anos de experiência em instalações e manutenção
-          elétrica industrial. Em constante evolução, direcionando
-          conhecimentos para proteção, supervisão, controle e automação
-          de sistemas elétricos.
+          Mais de 20 anos de experiência em instalações e manutenção elétrica
+          industrial. Em constante evolução, direcionando conhecimentos para
+          proteção, supervisão, controle e automação de sistemas elétricos.
         </HeroDescription>
 
         <HeroActions>
-          <HeroButton href="#projetos" >
-            Conheça meus projetos
-          </HeroButton>
+          <HeroButton href="#projetos">Conheça meus projetos</HeroButton>
 
-          <HeroButton href="#sobre">
-            Sobre minha trajetória
-          </HeroButton>
+          <HeroButton href="#sobre">Sobre minha trajetória</HeroButton>
         </HeroActions>
       </HeroContent>
 
       <HeroVisual>
         <VisualFrame>
-          <VisualMonogram><img src="/src/assets/images/WhatsApp Image 2026-12-09 at 17.50.27 (2).jpeg" alt="Monograma" /></VisualMonogram>
+          <VisualMonogram>
+            <img src={profileImage} alt="Foto profissional" />
+          </VisualMonogram>
           <VisualCaption>
             <span>ELÉTRICA</span>
             <span>ELETROTÉCNICA</span>
