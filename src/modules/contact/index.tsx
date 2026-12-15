@@ -1,3 +1,8 @@
+import { Mail } from "lucide-react";
+
+import { SiWhatsapp, SiGithub } from "react-icons/si";
+import {CiLinkedin,} from "react-icons/ci";
+
 import {
   ContactSection,
   ContactContent,
@@ -14,6 +19,7 @@ export function Contact() {
       <ContactContent>
         <ContactHeader>
           <span>VAMOS CONVERSAR</span>
+
           <h2>
             Novas oportunidades.
             <br />
@@ -22,33 +28,42 @@ export function Contact() {
         </ContactHeader>
 
         <ContactDescription>
-          Estou aberto a oportunidades profissionais, projetos técnicos
-          e conexões nas áreas de manutenção elétrica, eletrotécnica,
-          proteção, supervisão, controle e automação.
+          Estou aberto a oportunidades profissionais, projetos técnicos e
+          conexões nas áreas de manutenção elétrica, eletrotécnica, proteção,
+          supervisão, controle e automação.
         </ContactDescription>
 
         <ContactActions>
+          <ContactLink href="mailto:ednilson.fragoso@hotmail.com" >
+            <Mail size={18} />
+            <span>Enviar e-mail</span>
+          </ContactLink>
+
           <ContactLink
-            href="ednilson.fragoso@hotmail.com"
-            $primary
+            href="https://wa.me/5551994260927"
+            target="_blank"
+            rel="noopener noreferrer"
           >
-            Enviar e-mail
+            <SiWhatsapp size={18} />
+            <span>WhatsApp</span>
           </ContactLink>
 
           <ContactLink
             href="https://www.linkedin.com/in/ednilsonfragoso/"
             target="_blank"
-            rel="noreferrer"
+            rel="noopener noreferrer"
           >
-            LinkedIn
+            <CiLinkedin size={18} />
+            <span>LinkedIn</span>
           </ContactLink>
 
           <ContactLink
             href="https://github.com/edfragoso"
             target="_blank"
-            rel="noreferrer"
+            rel="noopener noreferrer"
           >
-            GitHub
+            <SiGithub size={18} />
+            <span>GitHub</span>
           </ContactLink>
         </ContactActions>
 
