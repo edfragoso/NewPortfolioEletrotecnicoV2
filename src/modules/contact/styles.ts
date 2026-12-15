@@ -4,6 +4,10 @@ export const ContactSection = styled.section`
   padding: 110px 24px;
   background: ${({ theme }) => theme.colors.background};
   scroll-margin-top: 90px;
+
+  @media (max-width: 550px) {
+    padding: 80px 20px;
+  }
 `;
 
 export const ContactContent = styled.div`
@@ -46,13 +50,40 @@ export const ContactActions = styled.div`
   flex-wrap: wrap;
   gap: 14px;
   margin-top: 38px;
+
+  @media (max-width: 550px) {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+  }
+
+  @media (max-width: 360px) {
+    grid-template-columns: 1fr;
+  }
 `;
 
 export const ContactLink = styled.a<{ $primary?: boolean }>`
+  min-width: 145px;
+  min-height: 48px;
+  padding: 0 22px;
+
   display: inline-flex;
   align-items: center;
   justify-content: center;
   gap: 10px;
+
+  border: 1px solid ${({ theme }) => theme.colors.primary};
+  border-radius: ${({ theme }) => theme.radius.sm};
+
+  background: ${({ $primary, theme }) =>
+    $primary ? theme.colors.primary : "transparent"};
+
+  color: ${({ $primary, theme }) =>
+    $primary ? theme.colors.background : theme.colors.text};
+
+  font-weight: 600;
+  white-space: nowrap;
+
   transition:
     color 0.25s ease,
     background 0.25s ease,
@@ -65,6 +96,9 @@ export const ContactLink = styled.a<{ $primary?: boolean }>`
   }
 
   &:hover {
+    background: ${({ theme }) => theme.colors.primaryHover};
+    border-color: ${({ theme }) => theme.colors.primaryHover};
+    color: ${({ theme }) => theme.colors.background};
     transform: translateY(-3px);
 
     svg {
@@ -76,26 +110,12 @@ export const ContactLink = styled.a<{ $primary?: boolean }>`
     outline: 2px solid ${({ theme }) => theme.colors.primary};
     outline-offset: 4px;
   }
-  min-width: 145px;
-  min-height: 48px;
-  padding: 0 22px;
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  border: 1px solid ${({ theme }) => theme.colors.primary};
-  border-radius: ${({ theme }) => theme.radius.sm};
-  background: ${({ $primary, theme }) =>
-    $primary ? theme.colors.primary : "transparent"};
-  color: ${({ $primary, theme }) =>
-    $primary ? theme.colors.background : theme.colors.text};
-  font-weight: 600;
-  transition: 0.2s ease;
 
-  &:hover {
-    background: ${({ theme }) => theme.colors.primaryHover};
-    border-color: ${({ theme }) => theme.colors.primaryHover};
-    color: ${({ theme }) => theme.colors.background};
-    transform: translateY(-2px);
+  @media (max-width: 550px) {
+    min-width: 0;
+    width: 100%;
+    padding: 0 12px;
+    font-size: 0.85rem;
   }
 `;
 
@@ -103,4 +123,5 @@ export const ContactNote = styled.p`
   margin-top: 35px;
   color: ${({ theme }) => theme.colors.textSecondary};
   font-size: 0.8rem;
+  line-height: 1.7;
 `;

@@ -1,4 +1,3 @@
-
 import styled from "styled-components";
 
 export const FooterContainer = styled.footer`
@@ -10,12 +9,12 @@ export const FooterContainer = styled.footer`
 export const FooterContent = styled.div`
   max-width: ${({ theme }) => theme.layout.maxWidth};
   margin: 0 auto 50px;
+
   display: grid;
-  grid-template-columns: 1.4fr 1fr 1fr;
+  grid-template-columns: 1.4fr 1fr;
   gap: 60px;
 
   @media (max-width: 800px) {
-    grid-template-columns: 1fr 1fr;
     gap: 40px;
   }
 
@@ -62,7 +61,7 @@ export const FooterNavigation = styled.nav`
   a {
     color: ${({ theme }) => theme.colors.textSecondary};
     font-size: 0.88rem;
-    transition: color 0.2s ease;
+    transition: color 0.25s ease;
 
     &:hover {
       color: ${({ theme }) => theme.colors.primary};
@@ -96,19 +95,41 @@ export const FooterSocial = styled.div`
 export const SocialLink = styled.a`
   width: 46px;
   height: 46px;
-  display: flex;
+
+  display: inline-flex;
   align-items: center;
   justify-content: center;
+
   border: 1px solid ${({ theme }) => theme.colors.border};
   border-radius: ${({ theme }) => theme.radius.sm};
   background: ${({ theme }) => theme.colors.background};
   color: ${({ theme }) => theme.colors.textSecondary};
-  transition: all 0.2s ease;
+
+  transition:
+    color 0.25s ease,
+    background 0.25s ease,
+    border-color 0.25s ease,
+    transform 0.25s ease;
+
+  svg {
+    flex-shrink: 0;
+    transition: transform 0.25s ease;
+  }
 
   &:hover {
     color: ${({ theme }) => theme.colors.primary};
     border-color: ${({ theme }) => theme.colors.primary};
-    transform: translateY(-4px);
+    background: rgba(24, 185, 157, 0.08);
+    transform: translateY(-3px);
+
+    svg {
+      transform: scale(1.08);
+    }
+  }
+
+  &:focus-visible {
+    outline: 2px solid ${({ theme }) => theme.colors.primary};
+    outline-offset: 4px;
   }
 `;
 
@@ -117,6 +138,7 @@ export const FooterBottom = styled.div`
   margin: 0 auto;
   padding-top: 22px;
   border-top: 1px solid ${({ theme }) => theme.colors.border};
+
   display: flex;
   align-items: center;
   justify-content: space-between;
@@ -138,11 +160,21 @@ export const BackToTop = styled.a`
   display: inline-flex;
   align-items: center;
   gap: 8px;
+
   color: ${({ theme }) => theme.colors.textSecondary};
   font-size: 0.8rem;
-  transition: color 0.2s ease;
+
+  transition:
+    color 0.25s ease,
+    transform 0.25s ease;
 
   &:hover {
     color: ${({ theme }) => theme.colors.primary};
+    transform: translateY(-2px);
+  }
+
+  &:focus-visible {
+    outline: 2px solid ${({ theme }) => theme.colors.primary};
+    outline-offset: 4px;
   }
 `;
